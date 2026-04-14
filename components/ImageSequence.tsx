@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRouter } from 'next/navigation'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -47,6 +48,7 @@ const PANELS: PanelDef[] = [
 ]
 
 export default function ImageSequence() {
+  const router = useRouter()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [imagesLoaded, setImagesLoaded] = useState(false)
@@ -687,6 +689,7 @@ export default function ImageSequence() {
               e.currentTarget.style.transform = 'scale(1)'
               e.currentTarget.style.boxShadow = '0 4px 30px rgba(255,255,255,0.2), 0 0 60px rgba(255,255,255,0.08)'
             }}
+            onClick={() => router.push('/quiz')}
           >
             Thử thách "Con đường Biện chứng"
           </button>
